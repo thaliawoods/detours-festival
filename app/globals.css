@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/* le thème sombre s'active avec la classe .dark sur <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* charte des logos */
+@theme {
+  --color-bleu: #4e55f5;
+  --color-anis: #daff7d;
+  --color-lilas: #c87ffc;
+  --color-noir: #1a1a1a;
+  --color-creme: #f6f5f2;
+  --color-rose: #ff0074;
+
+  /* couleurs de l'édition en cours (programme 2026) */
+  --color-edition: #f1be2d;
+  --color-edition-rouge: #e8412c;
+
+  --font-sans: var(--font-barlow), "Arial Narrow", sans-serif;
+  --font-detail: var(--font-questrial), "Century Gothic", sans-serif;
+
+  --animate-defile: defile 30s linear infinite;
+
+  @keyframes defile {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* titres : barlow condensed très gras en capitales, comme le programme */
+@utility titre {
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+}
+
+/* petits détails façon « cinéma le ventura » */
+@utility detail {
+  font-family: var(--font-detail);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+/* étiquette de couleur comme « les séances scolaires » */
+@utility etiquette {
+  display: inline-block;
+  padding: 0.15em 0.5em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* fond de page et encre : s'inversent en sombre */
+@theme inline {
+  --color-fond: var(--fond);
+  --color-encre: var(--encre);
+}
+
+:root {
+  --fond: #f6f5f2;
+  --encre: #1a1a1a;
+}
+
+.dark {
+  --fond: #1a1a1a;
+  --encre: #f6f5f2;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--fond);
+  color: var(--encre);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-defile {
+    animation: none;
+  }
+}
